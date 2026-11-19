@@ -11,18 +11,18 @@
 
 | Урок | Крок агрегатора |
 |---|---|
-| 36 | парсер з типами; `NewsItem` на Pydantic |
-| 37 | FastAPI: `GET /api/news`, `POST /api/scrape`, `/docs`, Postman |
-| 38 | SQLAlchemy: новини в базі, повний CRUD, Alembic |
-| 39 | middleware, кеш і rate limit на Redis, фоновий збір |
-| **41** | **тести: unit / integration, HTML-фікстури, мок і фейк мережі, httpx, покриття** |
-| 43 | Gemini: підсумок, категорія, тональність |
-| 47 | Telegram-бот |
-| 48–50 | Docker, Compose, CI/CD |
+| 37 | парсер з типами; `NewsItem` на Pydantic |
+| 38 | FastAPI: `GET /api/news`, `POST /api/scrape`, `/docs`, Postman |
+| 39 | SQLAlchemy: новини в базі, повний CRUD, Alembic |
+| 40 | middleware, кеш і rate limit на Redis, фоновий збір |
+| **42** | **тести: unit / integration, HTML-фікстури, мок і фейк мережі, httpx, покриття** |
+| 44 | Gemini: підсумок, категорія, тональність |
+| 48 | Telegram-бот |
+| 49–51 | Docker, Compose, CI/CD |
 
 Проєкт: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_4/lessons/lesson_42_api_testing/news_hub).
 
-**Що потрібно з попередніх уроків:** pytest, fixtures, `parametrize`, mock і правило «patch where used», покриття, піраміда тестів (урок 26); `asyncio.gather` (27); `TestClient` і `dependency_overrides` (37); `get_db` і COMMIT (38); `fakeredis` і rate limit (39).
+**Що потрібно з попередніх уроків:** pytest, fixtures, `parametrize`, mock і правило «patch where used», покриття, піраміда тестів (урок 26); `asyncio.gather` (28); `TestClient` і `dependency_overrides` (38); `get_db` і COMMIT (39); `fakeredis` і rate limit (40).
 
 **Після уроку ти зможеш:**
 
@@ -62,7 +62,7 @@
 
 Було — три файли поруч: `test_models.py`, `test_api.py`, `test_redis.py`. Щоб перевірити одну функцію парсера, pytest однаково збирав тести, які піднімають застосунок, базу й Redis.
 
-```text title="tests/: було (39) → стало (41)"
+```text title="tests/: було (40) → стало (42)"
 tests/                              tests/
 ├── conftest.py                     ├── conftest.py        ← фікстура html(), маркер за папкою
 ├── test_models.py                  ├── factories.py       ← make_raw(**зміни)
@@ -112,7 +112,7 @@ $ pytest -q -p no:cacheprovider -m unit
 
 Unit-тести ганяють після кожної зміни — вони йдуть близько секунди. Повний набір — перед комітом і в CI (урок 51).
 
-Поглиблено: [піраміда тестів](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/testing_foundations_full/), [маркери й конфігурація pytest](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/pytest_basics_full/).
+Поглиблено: [піраміда тестів](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/testing_foundations_full/), [маркери й конфігурація pytest](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/pytest_basics_full/); FastAPI-книга — [шари тестів: unit і integration](https://nikoriakviktor.github.io/news_hub/tutorials/05_api_testing/test_layers/).
 
 ## Рефакторинг 2. Збережені сторінки замість рядків у тесті { #refactor-2 }
 
@@ -272,7 +272,7 @@ flowchart TD
 
 Тест `test_patch_where_used` робить те саме з `fetch_one`: після патча `news_hub.parser` мок не викликано жодного разу, і `fetch_one` розібрав сторінку справжнім парсером.
 
-Поглиблено: [Mock і patch](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/).
+Поглиблено: [Mock і patch](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/); FastAPI-книга — [мок мережі: patch where used](https://nikoriakviktor.github.io/news_hub/tutorials/05_api_testing/mock_network/), [підміни: mock і fake](https://nikoriakviktor.github.io/news_hub/07_testing/test_doubles/).
 
 ## Рефакторинг 4. Фейк замість моку: локальний HTTP-сервер { #refactor-4 }
 
@@ -392,7 +392,7 @@ Redis-сервер:  naive, atomic = ('2', '10')
 
 `TestClient` синхронний: застосунок крутиться в окремому потоці, запити йдуть по одному, а до Redis чи бази тест дістається через `client.portal.call(...)`. `httpx.AsyncClient` з `ASGITransport` викликає застосунок **напряму**, в тому ж циклі подій, що й тест:
 
-```diff title="tests/integration/conftest.py: client (39) → client + aclient (41)"
+```diff title="tests/integration/conftest.py: client (40) → client + aclient (42)"
 -@pytest.fixture
 -def client() -> Iterator[TestClient]:
 -    extra = {"poolclass": StaticPool} if TEST_DATABASE_URL.startswith("sqlite") else {}
@@ -454,7 +454,7 @@ async def test_concurrent_requests_hit_rate_limit_exactly(aclient: httpx.AsyncCl
 | одночасні запити | ні, по одному | `asyncio.gather` |
 | коли | більшість тестів API | конкурентність, async-стан застосунку |
 
-Поглиблено: [async-тести й клієнти](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/pytest_basics_full/); FastAPI — [Async Tests](https://fastapi.tiangolo.com/advanced/async-tests/).
+Поглиблено: [async-тести й клієнти](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/pytest_basics_full/); FastAPI — [Async Tests](https://fastapi.tiangolo.com/advanced/async-tests/); FastAPI-книга — [httpx.AsyncClient](https://nikoriakviktor.github.io/news_hub/tutorials/05_api_testing/async_client/), [тестування FastAPI](https://nikoriakviktor.github.io/news_hub/07_testing/testing_fastapi/).
 
 ## Рефакторинг 6. Покриття: що тести не зачепили { #refactor-6 }
 
@@ -749,7 +749,7 @@ from pydantic import BaseModel, ValidationError
 from news_hub.parser import parse_rbc_news
 
 
-class NewsTime39(BaseModel):                  # поле published_time моделі уроків 37–40
+class NewsTime40(BaseModel):                  # поле published_time моделі уроків 37–40
     published_time: time | None = None
 
 
@@ -760,7 +760,7 @@ def test_parser_reads_time_attribute() -> None:
 
 
 def test_model_parses_time() -> None:
-    assert NewsTime39(published_time="14:19").published_time == time(14, 19)
+    assert NewsTime40(published_time="14:19").published_time == time(14, 19)
 
 
 test_parser_reads_time_attribute()
@@ -770,7 +770,7 @@ print("обидва тести зелені")
 raw = parse_rbc_news(Path("tests/fixtures/demo_newsline.html").read_text(encoding="utf-8"))
 for item in raw:
     try:
-        NewsTime39(published_time=item["datetime"])
+        NewsTime40(published_time=item["datetime"])
     except ValidationError as error:
         print(f"{item['datetime']!r} → {error.errors()[0]['msg']}")
 ```
@@ -833,6 +833,7 @@ for item in raw:
 - Код: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_4/lessons/lesson_42_api_testing/news_hub) — тести уроку 40, перебудовані за `TESTING_FOUNDATIONS.md`, `MOCKING_AND_PATCHING.md`, `TEST_DATA_AND_FIXTURES.md`; HTML-фікстури — з ноутбука web scraping.
 - Урок 26 курсу — [pytest і тестування](../m2/lesson_26.md): fixtures, `parametrize`, mock, покриття, піраміда тестів.
 - Django-книга, частина VIII: [основи тестування](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/testing_foundations_full/), [pytest](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/pytest_basics_full/), [Mock і patch](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/mocking_and_patching_full/), [тестові дані й фікстури](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/test_data_and_fixtures_full/), [практика](https://nikoriakviktor.github.io/notes_chat_app/08_testing_and_quality/testing_practice_project_full/).
+- [FastAPI-книга](https://nikoriakviktor.github.io/news_hub/), крок 5 Zero to Hero: [огляд](https://nikoriakviktor.github.io/news_hub/tutorials/05_api_testing/), [збережені сторінки замість рядків](https://nikoriakviktor.github.io/news_hub/tutorials/05_api_testing/html_fixtures/), [фейк замість моку](https://nikoriakviktor.github.io/news_hub/tutorials/05_api_testing/fake_server/), [покриття](https://nikoriakviktor.github.io/news_hub/tutorials/05_api_testing/coverage/), [мінімальні версії](https://nikoriakviktor.github.io/news_hub/tutorials/05_api_testing/min_versions/); частина VII «Тестування API»: [фікстури](https://nikoriakviktor.github.io/news_hub/07_testing/fixtures/), [тести з базою даних](https://nikoriakviktor.github.io/news_hub/07_testing/test_databases/), [якість тестів](https://nikoriakviktor.github.io/news_hub/07_testing/quality/)
 - pytest: [markers](https://docs.pytest.org/en/stable/how-to/mark.html), [hooks: pytest_collection_modifyitems](https://docs.pytest.org/en/stable/reference/reference.html#pytest.hookspec.pytest_collection_modifyitems), [monkeypatch](https://docs.pytest.org/en/stable/how-to/monkeypatch.html); [pytest-asyncio](https://pytest-asyncio.readthedocs.io/); [pytest-cov](https://pytest-cov.readthedocs.io/).
 - Python: [unittest.mock — where to patch](https://docs.python.org/3/library/unittest.mock.html#where-to-patch), [AsyncMock](https://docs.python.org/3/library/unittest.mock.html#unittest.mock.AsyncMock).
 - FastAPI: [Testing](https://fastapi.tiangolo.com/tutorial/testing/), [Async Tests](https://fastapi.tiangolo.com/advanced/async-tests/), [Testing Dependencies with Overrides](https://fastapi.tiangolo.com/advanced/testing-dependencies/); HTTPX: [ASGI transport](https://www.python-httpx.org/advanced/transports/#asgi-transport).

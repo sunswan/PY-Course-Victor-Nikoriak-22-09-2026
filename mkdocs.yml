@@ -124,6 +124,8 @@ nav:
       - "27. П5. Динамічне програмування + greedy (вступ)": modules/m2/lesson_27.md
       - "28. Потоки, multiprocessing, asyncio: вступ": modules/m2/lesson_28.md
       - "29. П6. Stack, Queue, Heap, Trie + LRU → ООП-пакет": modules/m2/lesson_29.md
+      - "Бонус. Патерни програмування":
+          - "Урок": modules/m2/bonus_patterns.md
     - "М3. Бази даних":
       - Огляд модуля: modules/m3_databases.md
       - "Бонус. Pandas: аналіз даних, графіки і Dash":
@@ -131,6 +133,7 @@ nav:
           - "Довідник: аналіз даних": modules/m3/pandas/data_analytics.md
           - "Довідник: архітектура Dash": modules/m3/pandas/dash_architecture.md
       - "30. Основи SQL (PostgreSQL)": modules/m3/lesson_30.md
+      - "Бонус. DuckDB і data lake: патерни зберігання та аналізу даних": modules/m3/bonus_duckdb.md
       - "31. Redis overview": modules/m3/lesson_31.md
     - "М4. Web (+ Web Advanced)":
       - Огляд модуля: modules/m4_web.md

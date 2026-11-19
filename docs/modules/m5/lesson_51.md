@@ -6,17 +6,17 @@
 
 Сьогодні обидва проєкти курсу отримують справжні workflows GitHub Actions. Вони вже працюють на PR, у якому з'явився цей урок, — і все, що на сторінці названо «прогоном CI», взято з їхніх журналів.
 
-Основа — `.github/workflows/django-tests.yml` з [Django-книги](https://nikoriakviktor.github.io/notes_chat_app/) (крок 8: тести й CI).
+Основа — `.github/workflows/django-tests.yml` з [Django-книги](https://nikoriakviktor.github.io/notes_chat_app/) (крок 6: [GitHub Actions CI](https://nikoriakviktor.github.io/notes_chat_app/tutorials/06_testing/ci_github_actions/)).
 
 | Урок | Крок |
 |---|---|
-| 48 | образ `news_hub`, тести образу |
-| 49 | Compose для обох проєктів; nginx; деплой і бекап |
-| **50** | **CI на кожен PR: тести ×2 версії Python, мінімальні версії, PostgreSQL, типи, образ + smoke; CD: образ у ghcr.io з `main`** |
+| 49 | образ `news_hub`, тести образу |
+| 50 | Compose для обох проєктів; nginx; деплой і бекап |
+| **51** | **CI на кожен PR: тести ×2 версії Python, мінімальні версії, PostgreSQL, типи, образ + smoke; CD: образ у ghcr.io з `main`** |
 
 Проєкти: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_5/lessons/lesson_51_ci_cd/news_hub), [`crispy_notes_project`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_5/lessons/lesson_51_ci_cd/crispy_notes_project). Workflows: [`.github/workflows/news_hub.yml`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/.github/workflows/news_hub.yml), [`.github/workflows/crispy_notes.yml`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/.github/workflows/crispy_notes.yml).
 
-**Що потрібно з попередніх уроків:** pytest, маркери й фікстури (25, 41); Git, гілки й pull request (15); тести образу (48); Compose, `.env`, smoke-перевірки (49); коди виходу ([бонус Linux](bonus_linux.md#pipes)).
+**Що потрібно з попередніх уроків:** pytest, маркери й фікстури (26, 42); Git, гілки й pull request (16); тести образу (49); Compose, `.env`, smoke-перевірки (50); коди виходу ([бонус Linux](bonus_linux.md#pipes)).
 
 **Після уроку ти зможеш:**
 
@@ -26,7 +26,7 @@
 - давати workflow лише потрібні права й не світити секрети в журналах;
 - публікувати образ у реєстр з `main`.
 
-**Ноутбук заняття:** [Відкрити вправи в Colab](https://colab.research.google.com/github/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_51_ci_cd/note_lesson_51_ci_cd_student.ipynb){ .md-button .md-button--primary } [Переглянути розв’язки](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_51_ci_cd/note_lesson_51_ci_cd.ipynb){ .solutions-link } — workflow як дані: чи запуститься він на цей PR, у якому порядку підуть jobs, що розгорне matrix, які права отримає токен.
+**Ноутбук заняття:** [Відкрити вправи в Colab](https://colab.research.google.com/github/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_51_ci_cd/note_lesson_51_ci_cd_student.ipynb){ .md-button .md-button--primary } [Переглянути розв’язки](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_51_ci_cd/note_lesson_51_ci_cd.ipynb){ .solutions-link } — workflow як дані: чи запуститься він на цей PR (`branches`, `paths`, `concurrency`), у якому порядку й скільки часу підуть jobs, що буде, коли job упав, що розгорне matrix, ключі кешу, права токена; кроки CI локально — ruff і pytest на міні-проєкті, перевірки `Dockerfile`, маскування секретів і `$GITHUB_ENV`.
 
 ## Пригадай
 
@@ -202,7 +202,7 @@ Ran 81 tests … OK
 | `makemigrations --check` (нотатки) | змінили модель і забули міграцію |
 | `mypy --strict` | помилки типів |
 | `check --deploy` (нотатки) | налаштування сервера: `DEBUG=0` без ключа не стартує, HTTPS-налаштування без помилок |
-| `образ і smoke-тест` | зібрана система працює: тести образу (48) + стек через nginx (49) |
+| `образ і smoke-тест` | зібрана система працює: тести образу (49) + стек через nginx (50) |
 
 **Мінімальні версії.** `requirements.txt` обіцяє: `djangorestframework-simplejwt>=5.3` — «працює з 5.3 і новішими». Але CI зазвичай ставить **найновіші** версії, тож нижню межу ніхто не перевіряє. `uv` уміє поставити саме найменші дозволені:
 
@@ -547,6 +547,7 @@ jobs:
 ## Документація і джерела
 
 - Код: workflows [`news_hub.yml`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/.github/workflows/news_hub.yml) і [`crispy_notes.yml`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/.github/workflows/crispy_notes.yml) — з `.github/workflows/django-tests.yml` Django-книги [notes_chat_app](https://nikoriakviktor.github.io/notes_chat_app/); проєкти — [`lesson_51_ci_cd`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_5/lessons/lesson_51_ci_cd).
+- [FastAPI-книга](https://nikoriakviktor.github.io/news_hub/), крок 12 Zero to Hero: [коли CI запускається](https://nikoriakviktor.github.io/news_hub/tutorials/12_ci_cd/triggers/), [що саме перевіряти](https://nikoriakviktor.github.io/news_hub/tutorials/12_ci_cd/what_to_check/), [порядок і паралельність](https://nikoriakviktor.github.io/news_hub/tutorials/12_ci_cd/order_and_parallel/), [права, секрети, публікація](https://nikoriakviktor.github.io/news_hub/tutorials/12_ci_cd/permissions_and_publish/); частина X: [CI/CD на GitHub Actions](https://nikoriakviktor.github.io/news_hub/10_docker_and_ci/ci_cd/)
 - GitHub Actions: [workflow syntax](https://docs.github.com/en/actions/writing-workflows/workflow-syntax-for-github-actions), [events that trigger workflows (`pull_request`, `paths`)](https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows), [service containers](https://docs.github.com/en/actions/use-cases-and-examples/using-containerized-services/about-service-containers), [`GITHUB_TOKEN`](https://docs.github.com/en/actions/security-for-github-actions/security-guides/automatic-token-authentication), [secrets](https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions), [workflow commands (`add-mask`)](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/workflow-commands-for-github-actions), [status badge](https://docs.github.com/en/actions/monitoring-and-troubleshooting-workflows/monitoring-workflows/adding-a-workflow-status-badge).
 - Дії: [actions/checkout](https://github.com/actions/checkout), [actions/setup-python](https://github.com/actions/setup-python), [astral-sh/setup-uv](https://github.com/astral-sh/setup-uv), [docker/build-push-action](https://github.com/docker/build-push-action), [docker/metadata-action](https://github.com/docker/metadata-action). Реєстр: [GitHub Container Registry](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-container-registry).
 - uv: [resolution strategies (`--resolution lowest-direct`)](https://docs.astral.sh/uv/concepts/resolution/). actionlint: [rhysd/actionlint](https://github.com/rhysd/actionlint).

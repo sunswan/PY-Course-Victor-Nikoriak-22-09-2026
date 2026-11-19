@@ -8,16 +8,16 @@
 
 | Урок | Крок агрегатора |
 |---|---|
-| 36–39 | парсер і модель, FastAPI, база, Redis |
-| 41–43 | тести; Claude Code і RSS; аналіз LLM |
-| 46–47 | безпека; Telegram-бот |
-| **48** | **Docker: образ застосунку, тести образу** |
-| 49 | Compose: API, міграції, PostgreSQL, Redis, nginx, бот — однією командою; деплой |
-| 50 | CI/CD: тести й збірка образу на кожен PR |
+| 37–40 | парсер і модель, FastAPI, база, Redis |
+| 42–44 | тести; Claude Code і RSS; аналіз LLM |
+| 47–48 | безпека; Telegram-бот |
+| **49** | **Docker: образ застосунку, тести образу** |
+| 50 | Compose: API, міграції, PostgreSQL, Redis, nginx, бот — однією командою; деплой |
+| 51 | CI/CD: тести й збірка образу на кожен PR |
 
 Проєкт: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_5/lessons/lesson_49_docker/news_hub).
 
-**Що потрібно з попередніх уроків:** змінні середовища і секрети (уроки 44, 47); Alembic (38); Redis (39); `/health` і lifespan FastAPI (37, 47). Процеси, сигнали й права файлів — у [бонус-уроці Linux](bonus_linux.md): контейнер — це процес Linux.
+**Що потрібно з попередніх уроків:** змінні середовища і секрети (уроки 44, 47); Alembic (39); Redis (40); `/health` і lifespan FastAPI (38, 48). Процеси, сигнали й права файлів — у [бонус-уроці Linux](bonus_linux.md): контейнер — це процес Linux.
 
 **Після уроку ти зможеш:**
 
@@ -28,7 +28,7 @@
 - пояснити, чому `docker stop` зупиняє один контейнер за секунду, а інший — за десять;
 - перевірити образ тестами.
 
-**Ноутбук заняття:** [Відкрити вправи в Colab](https://colab.research.google.com/github/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_49_docker/note_lesson_49_docker_student.ipynb){ .md-button .md-button--primary } [Переглянути розв’язки](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_49_docker/note_lesson_49_docker.ipynb){ .solutions-link }. У Colab немає Docker, тому в ноутбуці — те, що можна перевірити без нього: `.dockerignore`, кеш шарів, змінні середовища, сигнали. Команди Docker — з реальним виводом, щоб повторити локально.
+**Ноутбук заняття:** [Відкрити вправи в Colab](https://colab.research.google.com/github/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_49_docker/note_lesson_49_docker_student.ipynb){ .md-button .md-button--primary } [Переглянути розв’язки](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_49_docker/note_lesson_49_docker.ipynb){ .solutions-link }. 39 прикладів і 3 задачі: `Dockerfile` як дані, `.dockerignore`, кеш шарів, секрети в шарах і `--env-file`, сигнали й `docker stop`, `HEALTHCHECK`. У Colab Docker немає, тому все це відтворено чистим Python і bash; якщо Docker встановлений, розділ 8 перевіряє те саме на справжніх образах (без Docker — показує вивід справжнього запуску).
 
 ## Пригадай
 
@@ -707,6 +707,7 @@ $ docker inspect -f '{{.State.ExitCode}}' fb
 ## Документація і джерела
 
 - Код: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_5/lessons/lesson_49_docker/news_hub) — `Dockerfile` зі стартового `production_bot`.
+- [FastAPI-книга](https://nikoriakviktor.github.io/news_hub/), крок 10 Zero to Hero: [що потрапляє в образ](https://nikoriakviktor.github.io/news_hub/tutorials/10_docker/image_contents/), [шари й кеш](https://nikoriakviktor.github.io/news_hub/tutorials/10_docker/layers_cache/), [користувач, дані, змінні](https://nikoriakviktor.github.io/news_hub/tutorials/10_docker/user_data_env/), [здоров'я і зупинка](https://nikoriakviktor.github.io/news_hub/tutorials/10_docker/health_shutdown/); частина X: [Docker-образ](https://nikoriakviktor.github.io/news_hub/10_docker_and_ci/docker_image/)
 - Docker: [Dockerfile reference](https://docs.docker.com/reference/dockerfile/), [build cache](https://docs.docker.com/build/cache/), [.dockerignore](https://docs.docker.com/build/concepts/context/#dockerignore-files), [best practices](https://docs.docker.com/build/building/best-practices/), [HEALTHCHECK](https://docs.docker.com/reference/dockerfile/#healthcheck), [shell і exec форми](https://docs.docker.com/reference/dockerfile/#shell-and-exec-form), [volumes](https://docs.docker.com/engine/storage/volumes/), [networking](https://docs.docker.com/engine/network/), [`docker run --env-file`](https://docs.docker.com/reference/cli/docker/container/run/#env).
 - Python-образи: [python на Docker Hub](https://hub.docker.com/_/python) (варіанти `slim`, `alpine`).
 - uvicorn: [deployment](https://www.uvicorn.org/deployment/), [налаштування](https://www.uvicorn.org/settings/) (`--workers`: «Defaults to the $WEB_CONCURRENCY environment variable if available, or 1»). FastAPI: [FastAPI in Containers](https://fastapi.tiangolo.com/deployment/docker/).

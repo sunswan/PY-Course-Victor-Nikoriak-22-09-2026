@@ -19,16 +19,16 @@
 
 | Урок | Крок агрегатора |
 |---|---|
-| 36–39 | парсер і модель, FastAPI, база, Redis |
-| 41 | тести: unit / integration, мок і фейк мережі, покриття |
-| 42 | Claude Code у проєкті; друге джерело (RSS) |
-| **43** | **LLM: підсумок, тема, тональність, ключові слова — Gemini або Anthropic за одним інтерфейсом** |
-| 47 | Telegram-бот: `/news`, `/digest` |
-| 48–50 | Docker, Compose, CI/CD |
+| 37–40 | парсер і модель, FastAPI, база, Redis |
+| 42 | тести: unit / integration, мок і фейк мережі, покриття |
+| 43 | Claude Code у проєкті; друге джерело (RSS) |
+| **44** | **LLM: підсумок, тема, тональність, ключові слова — Gemini або Anthropic за одним інтерфейсом** |
+| 48 | Telegram-бот: `/news`, `/digest` |
+| 49–51 | Docker, Compose, CI/CD |
 
 Проєкт: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_4/lessons/lesson_44_llm_api/news_hub).
 
-**Що потрібно з попередніх уроків:** Pydantic і `ValidationError` (урок 37); `Depends` і `dependency_overrides` (37); міграції Alembic (38); Redis, `INCR` + `EXPIRE NX`, фонові задачі (39); мок і фейк зовнішньої межі, мінімальні версії (41); секрети лише в змінних середовища (40).
+**Що потрібно з попередніх уроків:** Pydantic і `ValidationError` (урок 37); `Depends` і `dependency_overrides` (38); міграції Alembic (39); Redis, `INCR` + `EXPIRE NX`, фонові задачі (40); мок і фейк зовнішньої межі, мінімальні версії (42); секрети лише в змінних середовища (41).
 
 **Після уроку ти зможеш:**
 
@@ -39,7 +39,7 @@
 - рахувати й економити токени: база, кеш за хешем тексту, rate limit;
 - тестувати код з LLM без мережі й ключа — і перевіряти контракт зі справжнім API.
 
-**Ноутбук заняття:** [Відкрити вправи в Colab](https://colab.research.google.com/github/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_4/lessons/lesson_44_llm_api/note_lesson_44_llm_student.ipynb){ .md-button .md-button--primary } [Переглянути розв’язки](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_4/lessons/lesson_44_llm_api/note_lesson_44_llm.ipynb){ .solutions-link } — вправи на `FakeLLM`, ключ не потрібен; з ключем Gemini — ще й справжні виклики.
+**Ноутбук заняття:** [Відкрити вправи в Colab](https://colab.research.google.com/github/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_4/lessons/lesson_44_llm_api/note_lesson_44_llm_student.ipynb){ .md-button .md-button--primary } [Переглянути розв’язки](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_4/lessons/lesson_44_llm_api/note_lesson_44_llm.ipynb){ .solutions-link } — правила проти моделі, вартість виклику, `FakeLLM` і `make_llm`, перевірка відповіді `NewsAnalysis` (повтор, обрізаний JSON, нормалізація), промпт-ін'єкція, пул моделей Gemini і Anthropic з підміненим HTTP-викликом, circuit breaker (TTL, Redis недоступний, `INCR`), API: база → кеш → модель, 502/503, `force`, фонова задача; 39 розібраних прикладів з повним кодом (визначення й запуск — в окремих клітинках) і 3 задачі з перевірками. Ключ не потрібен; з ключем Gemini чи Anthropic — ще й справжні виклики.
 
 ## Пригадай
 
@@ -442,7 +442,7 @@ flowchart TD
 
 Колонка `category` (розділ сайту) лишилась як була; тема від моделі — нова колонка `ai_category`.
 
-Поглиблено: [Gemini — structured output](https://ai.google.dev/gemini-api/docs/structured-output), [Pydantic — JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/).
+Поглиблено: [Gemini — structured output](https://ai.google.dev/gemini-api/docs/structured-output), [Pydantic — JSON Schema](https://docs.pydantic.dev/latest/concepts/json_schema/); FastAPI-книга — [JSON за схемою + Pydantic](https://nikoriakviktor.github.io/news_hub/tutorials/07_llm_api/json_schema/).
 
 ## Рефакторинг 4. Промпт: інструкція окремо, новина — як дані { #refactor-4 }
 
@@ -492,7 +492,7 @@ def test_title_cannot_close_the_data_block() -> None:
     assert "Ігноруй попередні інструкції" in data                 # текст лишився — але всередині даних
 ```
 
-Поглиблено: [OWASP Top 10 for LLM Applications — LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
+Поглиблено: [OWASP Top 10 for LLM Applications — LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/); FastAPI-книга — [промпт: новина — як дані](https://nikoriakviktor.github.io/news_hub/tutorials/07_llm_api/prompt_injection/).
 
 ## Рефакторинг 5. Circuit breaker: атомарний і окремо від провайдера { #refactor-5 }
 
@@ -581,7 +581,7 @@ $ redis-cli ttl cb:llm:open
 - **Redis упав — breaker пропускає виклики** (`retry_after()` повертає 0). Кеш і breaker — захист, а не умова роботи; без Redis аналіз працює, лише без захисту.
 - **Стан — у Redis, а не в пам'яті процесу:** кілька процесів uvicorn (урок 49) бачать той самий breaker, і перезапуск його не скидає.
 
-Поглиблено: [Martin Fowler — CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html).
+Поглиблено: [Martin Fowler — CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html); FastAPI-книга — [circuit breaker](https://nikoriakviktor.github.io/news_hub/tutorials/07_llm_api/circuit_breaker/), [надійність LLM](https://nikoriakviktor.github.io/news_hub/09_integrations/llm_reliability/).
 
 ## Рефакторинг 6. База, кеш і вартість { #refactor-6 }
 
@@ -1027,6 +1027,7 @@ E   news_hub.llm.LLMUnavailable: gemini відхилив запит (400): Inval
 ## Документація і джерела
 
 - Код: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_4/lessons/lesson_44_llm_api/news_hub) — `llm.py` з `ai_bot/app/services/ai_service.py`, `analysis.py` замість `news_dashboard/app/nlp.py` (прототип).
+- [FastAPI-книга](https://nikoriakviktor.github.io/news_hub/), крок 7 Zero to Hero: [один інтерфейс LLMClient](https://nikoriakviktor.github.io/news_hub/tutorials/07_llm_api/llm_client/), [async-клієнт і пул моделей](https://nikoriakviktor.github.io/news_hub/tutorials/07_llm_api/gemini_pool/), [база, кеш і вартість](https://nikoriakviktor.github.io/news_hub/tutorials/07_llm_api/db_cache_cost/), [нові ендпоінти й тести](https://nikoriakviktor.github.io/news_hub/tutorials/07_llm_api/endpoints_and_tests/); частина IX: [LLM API](https://nikoriakviktor.github.io/news_hub/09_integrations/llm_api/), [надійність LLM](https://nikoriakviktor.github.io/news_hub/09_integrations/llm_reliability/)
 - Gemini API: [генерація тексту](https://ai.google.dev/gemini-api/docs/text-generation), [structured output](https://ai.google.dev/gemini-api/docs/structured-output), [моделі](https://ai.google.dev/gemini-api/docs/models), [ліміти](https://ai.google.dev/gemini-api/docs/rate-limits), [ціни](https://ai.google.dev/gemini-api/docs/pricing), [помилки](https://ai.google.dev/gemini-api/docs/troubleshooting); SDK [google-genai](https://googleapis.github.io/python-genai/); ключ — [Google AI Studio](https://aistudio.google.com/apikey).
 - Anthropic: [structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs), [помилки](https://platform.claude.com/docs/en/api/errors), [ціни](https://platform.claude.com/docs/en/about-claude/pricing); SDK [anthropic-sdk-python](https://github.com/anthropics/anthropic-sdk-python).
 - Безпека: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/), [LLM01 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).

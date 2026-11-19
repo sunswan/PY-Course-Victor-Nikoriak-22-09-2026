@@ -13,13 +13,13 @@
 
 | Урок | Крок |
 |---|---|
-| 48 | образ `news_hub`: `Dockerfile`, `.dockerignore`, `/health/ready`, тести образу |
-| **49** | **Compose для обох проєктів; nginx; реальний IP клієнта; деплой і бекап** |
-| 50 | CI/CD: тести й збірка образу на кожен PR |
+| 49 | образ `news_hub`: `Dockerfile`, `.dockerignore`, `/health/ready`, тести образу |
+| **50** | **Compose для обох проєктів; nginx; реальний IP клієнта; деплой і бекап** |
+| 51 | CI/CD: тести й збірка образу на кожен PR |
 
 Проєкти: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_5/lessons/lesson_50_compose_deploy/news_hub), [`crispy_notes_project`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_5/lessons/lesson_50_compose_deploy/crispy_notes_project).
 
-**Що потрібно з попередніх уроків:** образ, том, мережа, `/health` і `/health/ready` (48); rate limit входу (39, 46); webhook Telegram (47); чат на WebSocket і channel layer (45); `set -euo pipefail` ([бонус Linux](bonus_linux.md#pipes)).
+**Що потрібно з попередніх уроків:** образ, том, мережа, `/health` і `/health/ready` (49); rate limit входу (40, 47); webhook Telegram (48); чат на WebSocket і channel layer (46); `set -euo pipefail` ([бонус Linux](bonus_linux.md#pipes)).
 
 **Після уроку ти зможеш:**
 
@@ -29,7 +29,7 @@
 - розділити «випуск» (міграції, статика) і «роботу» (сервер) — щоб масштабувати без гонок;
 - розгорнути стек на сервері, оновити його, зробити бекап і відновитись з нього.
 
-**Ноутбук заняття:** [Відкрити вправи в Colab](https://colab.research.google.com/github/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_50_compose_deploy/note_lesson_50_compose_student.ipynb){ .md-button .md-button--primary } [Переглянути розв’язки](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_50_compose_deploy/note_lesson_50_compose.ipynb){ .solutions-link } — читаємо `docker-compose.yml` як дані: порядок запуску за `depends_on` (топологічне сортування), підстановка `${VAR}`, IP клієнта за `X-Forwarded-For`. Docker для ноутбука не потрібен.
+**Ноутбук заняття:** [Відкрити вправи в Colab](https://colab.research.google.com/github/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_50_compose_deploy/note_lesson_50_compose_student.ipynb){ .md-button .md-button--primary } [Переглянути розв’язки](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/blob/main/module_5/lessons/lesson_50_compose_deploy/note_lesson_50_compose.ipynb){ .solutions-link } — `docker-compose.yml` обох проєктів як дані: порядок запуску за `depends_on` (хвилі, цикл, часова шкала старту), підстановка `${VAR}` і лапки в `.env`, IP клієнта за `X-Forwarded-For` і rate limit, гонка міграцій у двох репліках, бекап з `pipefail` і відновлення. Docker для ноутбука не потрібен; якщо він є — `docker compose config` і міні-стек `up --wait` запускаються наживо.
 
 ## Пригадай
 
@@ -841,7 +841,8 @@ $ curl localhost:8000/health/ready
 ## Документація і джерела
 
 - Код: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_5/lessons/lesson_50_compose_deploy/news_hub) — `docker-compose.yml` і `nginx.conf` зі стартового `production_bot`; [`crispy_notes_project`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_5/lessons/lesson_50_compose_deploy/crispy_notes_project) — Docker-файли з Django-книги [notes_chat_app](https://nikoriakviktor.github.io/notes_chat_app/).
-- Поглиблено в Django-книзі: крок 8–9 — Docker Compose, entrypoint, nginx, PostgreSQL, Redis, production checklist ([розділ «Деплой»](https://nikoriakviktor.github.io/notes_chat_app/)).
+- [FastAPI-книга](https://nikoriakviktor.github.io/news_hub/), крок 11 Zero to Hero: [порядок запуску](https://nikoriakviktor.github.io/news_hub/tutorials/11_compose_deploy/startup_order/), [nginx і IP клієнта](https://nikoriakviktor.github.io/news_hub/tutorials/11_compose_deploy/nginx_real_ip/), [секрети в .env](https://nikoriakviktor.github.io/news_hub/tutorials/11_compose_deploy/env_secrets/), [зовнішній сервіс не зупиняє старт](https://nikoriakviktor.github.io/news_hub/tutorials/11_compose_deploy/external_services/), [деплой на сервер](https://nikoriakviktor.github.io/news_hub/tutorials/11_compose_deploy/deploy/), [бекап і відновлення](https://nikoriakviktor.github.io/news_hub/tutorials/11_compose_deploy/backup_restore/); частина X: [Docker Compose](https://nikoriakviktor.github.io/news_hub/10_docker_and_ci/compose/), [сервер у production](https://nikoriakviktor.github.io/news_hub/10_docker_and_ci/production_server/)
+- Поглиблено в Django-книзі, крок 9 «Deployment»: [огляд](https://nikoriakviktor.github.io/notes_chat_app/tutorials/09_deployment/), [Docker Compose](https://nikoriakviktor.github.io/notes_chat_app/tutorials/09_deployment/docker_compose/), [entrypoint](https://nikoriakviktor.github.io/notes_chat_app/tutorials/09_deployment/entrypoint/), [nginx](https://nikoriakviktor.github.io/notes_chat_app/tutorials/09_deployment/nginx/), [PostgreSQL](https://nikoriakviktor.github.io/notes_chat_app/tutorials/09_deployment/postgresql/), [Redis](https://nikoriakviktor.github.io/notes_chat_app/tutorials/09_deployment/redis/), [production checklist](https://nikoriakviktor.github.io/notes_chat_app/tutorials/09_deployment/production_checklist/).
 - Docker Compose: [Compose file reference](https://docs.docker.com/reference/compose-file/), [services: depends_on, healthcheck, profiles](https://docs.docker.com/reference/compose-file/services/), [interpolation](https://docs.docker.com/reference/compose-file/interpolation/), [`.env` і env_file](https://docs.docker.com/compose/how-tos/environment-variables/), [networks](https://docs.docker.com/reference/compose-file/networks/), [startup order](https://docs.docker.com/compose/how-tos/startup-order/).
 - Docker і firewall: [Packet filtering and firewalls](https://docs.docker.com/engine/network/packet-filtering-firewalls/).
 - nginx: [ngx_http_proxy_module](https://nginx.org/en/docs/http/ngx_http_proxy_module.html), [WebSocket proxying](https://nginx.org/en/docs/http/websocket.html), [variables](https://nginx.org/en/docs/varindex.html).

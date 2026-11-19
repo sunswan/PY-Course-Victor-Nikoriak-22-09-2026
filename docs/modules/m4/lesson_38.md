@@ -6,18 +6,18 @@
 
 | Урок | Крок агрегатора |
 |---|---|
-| 36 | парсер з типами; `NewsItem` на Pydantic |
-| **37** | **FastAPI: `GET /api/news`, `POST /api/scrape`, `/docs`, Postman** |
-| 38 | SQLAlchemy: новини в базі |
-| 39 | middleware, кеш і rate limit на Redis |
-| 41 | тести API |
-| 43 | Gemini: підсумок, категорія, тональність |
-| 47 | Telegram-бот |
-| 48–50 | Docker, Compose, CI/CD |
+| 37 | парсер з типами; `NewsItem` на Pydantic |
+| **38** | **FastAPI: `GET /api/news`, `POST /api/scrape`, `/docs`, Postman** |
+| 39 | SQLAlchemy: новини в базі |
+| 40 | middleware, кеш і rate limit на Redis |
+| 42 | тести API |
+| 44 | Gemini: підсумок, категорія, тональність |
+| 48 | Telegram-бот |
+| 49–51 | Docker, Compose, CI/CD |
 
 Проєкт: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_4/lessons/lesson_38_fastapi_basics/news_hub). Поруч — [`fastapi_demo`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_4/lessons/lesson_38_fastapi_basics/fastapi_demo) — стартовий код: шість ендпоінтів, на яких видно, що з сервером робить блокуючий код.
 
-**Що потрібно з попередніх уроків:** `async`/`await` і `asyncio.gather` (27, 31), REST — ресурси, методи, статус-коди, OpenAPI (32), FastAPI-версія API нотаток (35), `NewsItem` і `validate_news` (36).
+**Що потрібно з попередніх уроків:** `async`/`await` і `asyncio.gather` (28, 32), REST — ресурси, методи, статус-коди, OpenAPI (33), FastAPI-версія API нотаток (36), `NewsItem` і `validate_news` (37).
 
 **Після уроку ти зможеш:**
 
@@ -64,7 +64,7 @@
 FastAPI будує API з **анотацій типів**: параметр функції стає параметром запиту, його тип і `Query(...)` — правилами перевірки, `response_model` — формою відповіді. Той самий Pydantic, що в уроці 37, тільки тепер на вході й виході HTTP.
 
 ```python title="news_hub/api.py (фрагмент)"
-app = FastAPI(title="news_hub API", version="0.37.0", lifespan=lifespan, openapi_tags=[...])
+app = FastAPI(title="news_hub API", version="0.38.0", lifespan=lifespan, openapi_tags=[...])
 
 
 @app.get("/api/news", response_model=list[NewsItem], tags=["news"], summary="Список новин")
@@ -363,7 +363,7 @@ print(sorted(schema["components"]["schemas"]))
 ```
 
 ```text
-3.1.0 | news_hub API 0.37.0
+3.1.0 | news_hub API 0.38.0
 GET    /health            ['system'] Health
 GET    /api/news          ['news'] Список новин
 DELETE /api/news          ['news'] Delete All News
@@ -714,6 +714,7 @@ async def scrape_page(url: str, store: StoreDep) -> dict[str, int]:
 ## Документація і джерела
 
 - Код: [`news_hub`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_4/lessons/lesson_38_fastapi_basics/news_hub) — API й скрапер з `news_dashboard/app/main.py` і `scraper.py` прототипу `news_dashboard`; [`fastapi_demo`](https://github.com/NikoriakViktor/PY-Course-Victor-Nikoriak-22-09-2026/tree/main/module_4/lessons/lesson_38_fastapi_basics/fastapi_demo) — там само.
+- [FastAPI-книга](https://nikoriakviktor.github.io/news_hub/), крок 2 Zero to Hero: [FastAPI над NewsItem](https://nikoriakviktor.github.io/news_hub/tutorials/02_fastapi_basics/fastapi_app/), [Depends і lifespan](https://nikoriakviktor.github.io/news_hub/tutorials/02_fastapi_basics/depends_and_lifespan/), [POST /api/scrape](https://nikoriakviktor.github.io/news_hub/tutorials/02_fastapi_basics/scrape_endpoint/), [OpenAPI і Postman](https://nikoriakviktor.github.io/news_hub/tutorials/02_fastapi_basics/openapi_and_postman/), [async чи blocking](https://nikoriakviktor.github.io/news_hub/tutorials/02_fastapi_basics/async_measurements/); частина III «Ядро FastAPI»: [маршрути і валідація](https://nikoriakviktor.github.io/news_hub/03_fastapi_core/routes_and_validation/), [залежності і lifespan](https://nikoriakviktor.github.io/news_hub/03_fastapi_core/dependencies/), [OpenAPI](https://nikoriakviktor.github.io/news_hub/03_fastapi_core/openapi/); частина IV «Async»: [три типи ендпоінтів](https://nikoriakviktor.github.io/news_hub/04_async/endpoint_types/), [блокуючий код](https://nikoriakviktor.github.io/news_hub/04_async/blocking_code/)
 - Довідник курсу: [FastAPI: архітектура, async і production-патерни](fastapi/fastapi_documentation.md).
 - FastAPI: [First Steps](https://fastapi.tiangolo.com/tutorial/first-steps/), [Query Parameters and String Validations](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/), [Request Body](https://fastapi.tiangolo.com/tutorial/body/), [Response Model](https://fastapi.tiangolo.com/tutorial/response-model/), [Handling Errors](https://fastapi.tiangolo.com/tutorial/handling-errors/), [Dependencies](https://fastapi.tiangolo.com/tutorial/dependencies/), [Lifespan Events](https://fastapi.tiangolo.com/advanced/events/), [Testing](https://fastapi.tiangolo.com/tutorial/testing/), [Testing Dependencies with Overrides](https://fastapi.tiangolo.com/advanced/testing-dependencies/), [Concurrency and async / await](https://fastapi.tiangolo.com/async/)
 - [OpenAPI Specification](https://spec.openapis.org/oas/latest.html)
